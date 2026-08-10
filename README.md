@@ -2,6 +2,9 @@
 
 A Windows python desktop app that turns games from desktop into a wall of auto-playing trailers. Drag in game shortcuts, folders, or executables - the app downloads each game's trailer from YouTube and plays every trailer in a fullscreen grid.
 
+![Window Screenshot](https://i.imgur.com/CKqxNh2.jpeg) <!-- Replace with a real screenshot URL later -->
+
+
 Built with **PySide6 (Qt 6)**, **yt-dlp**, and embedded **MPV**.
 
 ![Platform](https://img.shields.io/badge/platform-Windows-blue)
