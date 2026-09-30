@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.log
+games.json
+trailers/
+thumbnails/
+New folder/
+mpv.exe
+mpv.com
+vulkan-1.dll
+.venv/
+venv/
+.env
+.env.*
+cookies.txt

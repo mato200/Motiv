@@ -1,40 +1,42 @@
-# 🎮 Motiv - Game Trailer Grid
+# Motiv
 
-A Windows python desktop app that turns games from desktop into a wall of auto-playing trailers. Drag in game shortcuts, folders, or executables - the app downloads each game's trailer from YouTube and plays every trailer in a fullscreen grid.
+Run `run.bat` for the Python app, or `dist/Motiv.exe` for the packaged app.
 
-![Window Screenshot](https://i.imgur.com/U0tfyuH.jpeg) <!-- Replace with a real screenshot URL later -->
+The source entry point is `a1.py`. Install Python and MPV and make them available
+on PATH, or place MPV beside `a1.py`. Downloaded media and personal game settings
+are stored locally and are not included in this repository.
 
+## Dependencies and YouTube downloads
 
-Built with **PySide6 (Qt 6)**, **yt-dlp**, and embedded **MPV**.
+Install Python dependencies with:
 
-![Platform](https://img.shields.io/badge/platform-Windows-blue)
-![Python](https://img.shields.io/badge/python-3.9%2B-blue)
-![UI](https://img.shields.io/badge/UI-PySide6%20(Qt6)-green)
+```powershell
+python -m pip install --upgrade -r requirements.txt
+```
 
+When running from Python, install Node.js 22+ or Deno 2.3+ and make it available
+on PATH. Restart Motiv after installing or updating dependencies.
+YouTube downloads use yt-dlp's EJS challenge solver; the `[default]` dependency
+group installs the matching solver scripts. Update this group together when
+YouTube changes cause HTTP 403 errors:
 
----
+```powershell
+python -m pip install --upgrade "yt-dlp[default]"
+```
 
-## ✨ Features
+See the [official yt-dlp setup guide](https://github.com/yt-dlp/yt-dlp/wiki/EJS).
 
-- **Drag & drop to add games** — drop `.lnk` shortcuts, `.exe` files, or folders onto the window
-- **Auto-trailer grid** — every game's trailer plays at once (muted, looping) in a grid that reflows to your window
-- **YouTube downloads via yt-dlp** — grabs the top 3 "game trailer" results per game, with manual URL support
-- **Age-restriction workaround** — embedded player clients + automatic "gameplay" re-search when a video is gated ("Sign in to confirm your age")
-- **Cookies support** — point the app at a `cookies.txt` to unlock fully age-restricted videos if you want
-- **Clickable per-tile seek bar** — jump/scrub any trailer (Alt+click or right-click a playing tile), auto-hides after 5 s
-- **Launch the game from a tile** — double-click or right-click → "▶ Launch Game"
-- **Open in YouTube** — right-click any tile to open its current source in the browser
-- **Sound controls** — mute/unmute per tile, plus global "Mute all / Unmute all / Volume" menu
-- **26 themes mid themes** across 5 designs — flat, framed, neon, frosted glass, minimal + OLED + Windows 11 acrylic - WIP
-- **Download resolution** — 720p / 1080p / 4k per-video setting, re-download all at once
-- **Pause everything** with the spacebar, exit with Esc
+## Build the Windows app
 
----
+With Node.js 22+ on PATH and the dependencies installed:
 
-## 📦 Requirements
+Place `mpv.exe`, `mpv.com`, and `vulkan-1.dll` in the project folder before
+building. These third-party binaries are not included in the repository.
 
-- **Python 3.9+**
-- **MPV** — the app requires MPV to be installed on PC
+```powershell
+python -m pip install pyinstaller
+python -m PyInstaller --noconfirm Motiv.spec
+```
 
----
-
+The executable bundles Node.js and the EJS scripts. Rebuild it after updating
+yt-dlp; updating the Python installation alone does not update an existing EXE.
