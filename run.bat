@@ -1,2 +1,2 @@
 @echo off
-python "%~dp0a1.py"
+call "%~dp0run_rust.bat"

@@ -3,13 +3,25 @@ __pycache__/
 build/
 dist/
 *.log
+logs/
+settings.json
+*.json.tmp
 games.json
 trailers/
 thumbnails/
+covers/
+screenshots/
+target/
 New folder/
 mpv.exe
 mpv.com
+mpv-register.bat
+mpv-unregister.bat
+libbluray-*.jar
+LICENSE.GPL
+yt-dlp.exe
 vulkan-1.dll
+*.zip
 .venv/
 venv/
 .env
