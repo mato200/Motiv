@@ -3,6 +3,8 @@
 A fast, GPU-accelerated desktop game library showcase rewritten in **Rust** (`eframe` / `egui` + `mpv`).
 Drop game folders, executables, or shortcuts onto the window to automatically build a living wall of game covers, cycling gameplay screenshots, and instant hover gameplay video previews — with near-zero idle CPU and RAM usage.
 
+![Motiv Gameplay Carousel](assets/screenshot.jpg)
+
 ---
 
 ## Features
